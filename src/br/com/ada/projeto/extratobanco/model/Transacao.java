@@ -1,12 +1,17 @@
 package br.com.ada.projeto.extratobanco.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Transacao implements Comparable<Transacao> {
-    String agencia, conta, banco, titular, operacao;
+    String agencia;
+    String conta;
+    String banco;
+    public String titular;
+    public String operacao;
     LocalDateTime dataHora;
-    double valor;
+    public BigDecimal valor;
 
     public Transacao(String[] dados) {
         this.agencia = dados[0].trim();
@@ -15,7 +20,7 @@ public class Transacao implements Comparable<Transacao> {
         this.titular = dados[3].trim();
         this.operacao = dados[4].trim();
         this.dataHora = LocalDateTime.parse(dados[5].trim());
-        this.valor = Double.parseDouble(dados[6].trim());
+        this.valor = new BigDecimal(dados[6].trim());
     }
 
 
