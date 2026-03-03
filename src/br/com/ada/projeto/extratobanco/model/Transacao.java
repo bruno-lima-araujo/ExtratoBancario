@@ -2,6 +2,7 @@ package br.com.ada.projeto.extratobanco.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 public class Transacao implements Comparable<Transacao> {
@@ -23,6 +24,9 @@ public class Transacao implements Comparable<Transacao> {
         this.valor = new BigDecimal(dados[6].trim());
     }
 
+    public Conta extrairConta() {
+        return new Conta(banco, agencia, conta, titular);
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -43,4 +47,10 @@ public class Transacao implements Comparable<Transacao> {
     public int compareTo(Transacao outra) {
         return this.dataHora.compareTo(outra.dataHora);
     }
+
+//    @Override
+//    public String toString() {
+//        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+//        return String.format("[%s] %-10s | %-12s | VALOR: %10s", dataHora.format(fmt), operacao,titular, valor);
+//    }
 }

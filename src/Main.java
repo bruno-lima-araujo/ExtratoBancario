@@ -1,3 +1,4 @@
+import br.com.ada.projeto.extratobanco.model.Conta;
 import br.com.ada.projeto.extratobanco.model.Transacao;
 import br.com.ada.projeto.extratobanco.service.Processador;
 
@@ -17,22 +18,25 @@ public class Main {
 
         Processador processador = new Processador();
 
-        NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
-
+        NumberFormat formatoMoeda = NumberFormat.getNumberInstance(new Locale("pt", "BR"));
+        formatoMoeda.setMinimumFractionDigits(2);
+        formatoMoeda.setMaximumFractionDigits(2);
         try {
         List<Transacao> transacoes = processador.carregarEProcessar("operacoes_100.csv");
+//            System.out.println("=== ORDEM CRONOLÓGICA ===");
+//            for (Transacao t : transacoes) {
+//                System.out.println(t.toString());
+//            }
 
-        Map<String, BigDecimal> saldos = processador.calcularSaldos(transacoes);
-            System.out.println("=========================================");
-            System.out.println("        Relatório gerado com sucesso:    ");
-            System.out.println("=========================================");
-
-            saldos.forEach((titular,saldo) -> {
-                    System.out.printf("Titular: %-15s | Saldo: R$ %s%n", titular,formatoMoeda.format(saldo));});
+        Map<Conta, BigDecimal> saldos = processador.calcularSaldos(transacoes);
+            System.out.println("\n----------------------------------- RELATÓRIO FINAL DE SALDOS --------------------------------------");
+            saldos.forEach((conta, saldo) -> {
+                System.out.printf("%s | SALDO: R$ %12s%n", conta, formatoMoeda.format(saldo));});
+            System.out.println("------------------------------------------------------------------------------------------------------");
 
         } catch (Exception e) {
-            System.err.println("Erro durante a execuçaõ: " + e.getMessage());
-            e.printStackTrace();
+            System.err.println("Erro: " + e.getMessage());
+
         }
 
 
